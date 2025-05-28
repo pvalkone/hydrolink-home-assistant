@@ -1,3 +1,5 @@
+"""Tests for the Hydrolink sensor platform."""
+
 import json
 import pytest
 from copy import deepcopy

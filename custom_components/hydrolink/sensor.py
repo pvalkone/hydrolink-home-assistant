@@ -4,7 +4,7 @@ import json
 import logging
 from collections import defaultdict
 from datetime import datetime, timedelta
-from typing import Any
+from typing import Any, Callable
 
 import voluptuous as vol
 
@@ -35,7 +35,10 @@ PLATFORM_SCHEMA = PLATFORM_SCHEMA.extend(
 
 
 async def async_setup_platform(
-    hass: HomeAssistant, config: ConfigType, async_add_entities, discovery_info=None
+    hass: HomeAssistant,
+    config: ConfigType,
+    async_add_entities: Callable,
+    discovery_info=None,
 ) -> bool:
     """Initializes the Hydrolink sensor platform.
 
@@ -180,17 +183,18 @@ class WaterMeter(SensorEntity):
 
     @property
     def unique_id(self) -> str:
+        """Returns a unique ID."""
         return f"hydrolink_{self._address}"
 
     @property
     def name(self) -> str:
-        """Return the name of the sensor."""
+        """Returns the name of the sensor."""
         warm_or_cold = "Warm" if self._attributes["warm"] else "Cold"
         return f"{warm_or_cold} Water Meter {self._address}"
 
     @property
     def icon(self) -> str:
-        """Return the icon to use in the frontend."""
+        """Returns the icon to use in the frontend."""
         return "mdi:water-plus" if self._attributes["warm"] else "mdi:water-minus"
 
     @property
@@ -207,7 +211,7 @@ class WaterMeter(SensorEntity):
 
     @property
     def state(self) -> int:
-        """Return the latest value of the meter."""
+        """Returns the latest value of the meter."""
         return self._state
 
     @property
@@ -226,7 +230,7 @@ class WaterMeter(SensorEntity):
             _LOGGER.error(f"Failed to update the Hydrolink sensor {self._address}: {e}")
 
     def _read_state(self, meter: dict[str, Any]) -> None:
-        """Read the state from meter data from the API.
+        """Reads the state from meter data from the API.
 
         Args:
             meter: A dictionary containing meter data, including:
