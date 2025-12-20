@@ -76,7 +76,7 @@ class MockEntityAdder:
 
 
 def assert_water_meter_state(water_meter):
-    assert water_meter.unique_id == "hydrolink_01234567"
+    assert water_meter.unique_id == "hydrolink_test_user_01234567"
     assert water_meter.name == "Warm Water Meter 01234567"
     assert water_meter.icon == "mdi:water-plus"
     assert water_meter.state_class == SensorStateClass.TOTAL_INCREASING

@@ -91,6 +91,11 @@ class HydrolinkAPI:
             hass, self.async_refresh_callback, interval
         )
 
+    @property
+    def username(self) -> str:
+        """Return the username."""
+        return self._username
+
     async def async_refresh_callback(self, now: datetime) -> None:
         """Refresh the meter data from the API."""
         try:
@@ -180,7 +185,7 @@ class WaterMeter(SensorEntity):
 
     @property
     def unique_id(self) -> str:
-        return f"hydrolink_{self._address}"
+        return f"hydrolink_{self._api.username}_{self._address}"
 
     @property
     def name(self) -> str:
